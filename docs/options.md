@@ -8043,6 +8043,50 @@ false
 *Declared by:*
  - [/nix/store/743qac9rlixnwxvl84qvcvmjlyaz64hv-source/base/sshd\.nix](/nix/store/743qac9rlixnwxvl84qvcvmjlyaz64hv-source/base/sshd.nix)
 
+## heywoodlh\.sshd\.cloudflare\.enable
+
+
+
+Accept Cloudflare Access short-lived certificates from the browser SSH terminal\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+*Declared by:*
+ - [https://tangled.org/heywoodlh.io/nixos-configs/blob/main/nixos/modules/sshd\.nix](https://tangled.org/heywoodlh.io/nixos-configs/blob/main/nixos/modules/sshd.nix)
+
+## heywoodlh\.sshd\.cloudflare\.ca
+
+
+
+Cloudflare SSH CA public key for the Access application, from Zero Trust → Access
+controls → Service credentials → SSH\.
+
+
+
+*Type:*
+null or strings concatenated with “\\n”
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [https://tangled.org/heywoodlh.io/nixos-configs/blob/main/nixos/modules/sshd\.nix](https://tangled.org/heywoodlh.io/nixos-configs/blob/main/nixos/modules/sshd.nix)
 
 
 ## heywoodlh\.sshd\.duo
