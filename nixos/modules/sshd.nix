@@ -2,10 +2,22 @@
   config,
   pkgs,
   lib,
+  myPkgs,
   ...
 }:
 with lib; let
   cfg = config.heywoodlh.sshd;
+  tmux = myPkgs.tmux;
+  cloudflareTmux =
+    if cfg.cloudflare.tmuxSession == null
+    then ""
+    else
+      pkgs.writeShellScript "cloudflare-tmux" ''
+        session=${escapeShellArg cfg.cloudflare.tmuxSession}
+        ${tmux}/bin/tmux has-session -t "$session" 2>/dev/null || ${tmux}/bin/tmux new-session -d -s "$session"
+        ${tmux}/bin/tmux set-option -t "$session" status on
+        exec ${tmux}/bin/tmux attach -t "$session"
+      '';
 in {
   options.heywoodlh.sshd = {
     mfa = mkOption {
@@ -44,6 +56,13 @@ in {
           controls → Service credentials → SSH.
         '';
         type = types.nullOr types.lines;
+      };
+      tmuxSession = mkOption {
+        default = null;
+        description = ''
+          Put browser logins straight into this tmux session, creating it when it is absent.
+        '';
+        type = types.nullOr types.str;
       };
     };
   };
@@ -154,6 +173,15 @@ in {
           "hmac-sha2-256"
         ];
       };
+    })
+
+    (mkIf (cfg.cloudflare.enable && cfg.cloudflare.tmuxSession != null) {
+      # cloudflared reaches sshd over loopback, so only browser logins match.
+      services.openssh.extraConfig = ''
+        Match Address 127.0.0.1,::1
+          ForceCommand ${cloudflareTmux}
+        Match all
+      '';
     })
   ]);
 }

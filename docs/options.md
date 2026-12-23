@@ -8089,6 +8089,29 @@ null
  - [https://tangled.org/heywoodlh.io/nixos-configs/blob/main/nixos/modules/sshd\.nix](https://tangled.org/heywoodlh.io/nixos-configs/blob/main/nixos/modules/sshd.nix)
 
 
+## heywoodlh\.sshd\.cloudflare\.tmuxSession
+
+
+
+Put browser logins straight into this tmux session, creating it when it is absent\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [https://tangled.org/heywoodlh.io/nixos-configs/blob/main/nixos/modules/sshd\.nix](https://tangled.org/heywoodlh.io/nixos-configs/blob/main/nixos/modules/sshd.nix)
+
+
 ## heywoodlh\.sshd\.duo
 
 

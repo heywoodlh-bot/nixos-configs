@@ -168,6 +168,7 @@
     cloudflare = {
       enable = true;
       ca = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIw+TC+Y9odZwbnNibTnexZE4keNCHTYLTUCfdHrT74bdqxWK2uuIDaFQTxN0XRaugSnR1oc0YRagnkMkqfZ7rE= open-ssh-ca@cloudflareaccess.org";
+      tmuxSession = "cloudflare";
     };
   };
   heywoodlh.cloudflared = true;
